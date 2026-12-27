@@ -98,6 +98,52 @@ html:not(.seasonal) .pill{background:#e5f4e9;color:#23724f}
 html:not(.seasonal) .low{background:#fff0df;color:#a75d18}
 html:not(.seasonal) .season-hero{box-shadow:none}
 
+
+/* Rich festive homepage treatment: background, lanterns, lion-dance motif and blossoms */
+html.seasonal body{background-color:#fff8ec;background-image:radial-gradient(ellipse at 12% 18%,#f2d8b455 0 2%,transparent 24%),radial-gradient(ellipse at 88% 58%,#e9c77c30 0 2%,transparent 25%),repeating-linear-gradient(135deg,#a52d3506 0 2px,transparent 2px 18px)}
+html.seasonal .main{position:relative}
+html.seasonal .main:before{content:"";position:fixed;inset:0 0 0 248px;pointer-events:none;opacity:.28;background-image:radial-gradient(circle at 22px 22px,#c58d3a55 1.4px,transparent 2px),radial-gradient(circle at 62px 62px,#a52d352b 1.2px,transparent 2px);background-size:84px 84px;z-index:0}
+html.seasonal .main>*{position:relative;z-index:1}
+html.seasonal .season-hero{background:radial-gradient(circle at 82% 30%,#e5b75b50 0 2%,transparent 23%),linear-gradient(112deg,#701d2a 0%,#a82733 48%,#c77a36 100%);border:1px solid #e5bb6c}
+html.seasonal .season-art{overflow:hidden;background:radial-gradient(circle at 50% 35%,#f8d78b38,transparent 55%),#fff4d911}
+html.seasonal .season-art:before{content:"";position:absolute;inset:10px;border:1px solid #f7d99455;border-radius:13px}
+html.seasonal .lion-mark{font-size:58px;line-height:1.05;filter:drop-shadow(0 7px 8px #48121d66);transform:rotate(-7deg)}
+html.seasonal .art-lantern{position:absolute;font-size:28px;top:14px;left:16px;filter:drop-shadow(0 3px 5px #43101a55)}
+html.seasonal .art-blossom{position:absolute;font-size:26px;right:17px;bottom:14px}
+html.seasonal .season-greeting{font-size:10px;letter-spacing:1px}
+html.seasonal .season-hero .season-copy h2{font-size:34px}
+@media(max-width:650px){html.seasonal .main:before{inset:0}html.seasonal .season-hero .season-copy h2{font-size:27px}.lion-mark{font-size:48px}}
+/* Hari Raya theme uses the same layout and switches off the CNY artwork. */
+html.raya body{background:radial-gradient(circle at 8% 8%,#d9eadb 0,transparent 24%),radial-gradient(circle at 92% 18%,#e8dfbf 0,transparent 20%),#f5faf5}
+html.raya .side{background:linear-gradient(160deg,#064b3b,#08765a 72%,#b28a39)}
+html.raya .brand span{color:#f3d98e}
+html.raya .nav button.active,html.raya .nav button:hover{box-shadow:inset 3px 0 #f3d98e;background:#ffffff19}
+html.raya button{background:#087354;box-shadow:0 4px 12px #08735420}
+html.raya .secondary{background:#eaf3e9;color:#245b43}
+html.raya .tag{background:#e4f0df;color:#276044}
+html.raya .metric,html.raya .panel h2{color:#174d3c}
+html.raya .product-price{color:#087354}
+html.raya .season-hero{display:grid;border:1px solid #d5bd70;background:linear-gradient(112deg,#064b3b 0%,#08765a 56%,#b28a39 100%);min-height:255px;box-shadow:0 14px 32px #064b3b25}
+html.raya .season-label{color:#f6df9c}
+html.raya .season-art{background:#fff8df20;border-color:#f4df9b77}
+html.raya .season-art:after{content:"☾";position:absolute;right:17px;top:12px;color:#f6df9c;font-size:30px}
+html.raya .season-art .lion-mark{display:none}
+html.raya .season-art .art-lantern{display:none}
+html.raya .season-art .coin{display:none}
+html.raya .season-art .season-year{font-size:28px;color:#f6df9c}
+html.raya .season-art .season-greeting{font-size:15px;letter-spacing:1px}
+html.raya .season-art .art-blossom{font-size:38px}
+html.raya .season-copy h2{color:#fff}
+html.raya .card,html.raya .panel{border-color:#dce9dc;box-shadow:0 9px 28px #164d3410}
+html.raya .card:after{background:#dcebdc}
+html.raya .card:nth-child(2):after{background:#d8ebe4}
+html.raya .card:nth-child(3):after{background:#f3e8c9}
+html.raya .card:nth-child(4):after{background:#e2edcf}
+html.raya .product-card{border-color:#dce9dc}
+html.raya .product-photo{background:linear-gradient(135deg,#e5f0df,#dceee7)}
+html.raya .notice{border-left-color:#c6a54d;background:#f8f5e8}
+@media(max-width:600px){html.raya .side{background:linear-gradient(100deg,#064b3b,#08765a)}}
+
 </style>
 </head>
 <body><div class="shell">
@@ -114,7 +160,7 @@ html:not(.seasonal) .season-hero{box-shadow:none}
     <p>Get ready for the festive season. Keep your products, stock, orders and daily sales organised in one simple place.</p>
     <div class="season-chips"><span>PRODUCTS</span><span>INVENTORY</span><span>DAILY SALES</span></div>
   </div>
-  <div class="season-art" aria-hidden="true"><div class="lantern">🏮</div><div class="coin">福</div><div class="season-year">2027</div><div class="season-greeting">新年快乐</div></div>
+  <div class="season-art cny-art" aria-hidden="true"><span class="art-lantern left">🏮</span><div class="lion-mark">🦁</div><div class="coin">福</div><div class="season-year">2027</div><div class="season-greeting">新年快乐 · HAPPY NEW YEAR</div><span class="art-blossom">🌸</span></div>
 </div>
 <section id="dashboard">
 <div class="cards"><div class="card"><small>Today's sales</small><div class="metric" id="todaySales">RM 0.00</div></div><div class="card"><small>Total orders</small><div class="metric" id="orderCount">0</div></div><div class="card"><small>Products</small><div class="metric" id="productCount">0</div></div><div class="card"><small>Low stock</small><div class="metric" id="lowCount">0</div></div></div>
@@ -143,11 +189,21 @@ function removeProductPhoto(id){const p=products.find(x=>x.id===id);if(p){delete
 function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),stock=Number(document.getElementById("pstock").value);if(!name||price<0||!Number.isFinite(price)||stock<0||!Number.isInteger(stock)){alert("Enter a product name, valid price and whole-number stock.");return}const item={id:Date.now(),name,price,stock,...(pendingPhoto?{photo:pendingPhoto}:{})};products.push(item);try{save()}catch(e){products.pop();alert("Browser storage is full. Try a smaller photo.");return}render();["pname","pprice","pstock"].forEach(id=>document.getElementById(id).value="");document.getElementById("pPhoto").value="";pendingPhoto="";document.getElementById("photoPreview").style.display="none";hideProductForm()}
 function adjust(id){let p=products.find(x=>x.id===id),n=prompt("Enter new stock quantity for "+p.name,p.stock);if(n===null)return;if(!/^\d+$/.test(n)){alert("Please enter a whole number.");return}p.stock=Number(n);save();render()}
 function recordSale(){let p=products.find(x=>x.id===Number(document.getElementById("saleProduct").value)),q=Number(document.getElementById("saleQty").value),msg=document.getElementById("saleMessage");if(!p||!Number.isInteger(q)||q<1){msg.textContent="Enter a valid quantity.";return}if(q>p.stock){msg.textContent="Not enough stock available.";return}p.stock-=q;orders.push({id:Date.now(),item:p.name,qty:q,total:p.price*q,status:"Completed",date:new Date().toISOString().slice(0,10)});save();render();msg.textContent="Sale recorded: "+q+" × "+p.name+" — "+money(p.price*q);document.getElementById("saleQty").value=1}
-// Automatically show the festive edition only during the New Year / CNY campaign.
-// Original design returns automatically from 16 February 2027.
+// Automatic seasonal calendar: CNY, original theme, then Hari Raya.
+// CNY: 27 Dec 2026–15 Feb 2027 | Original: 16 Feb–15 Mar | Raya: 16 Mar–15 Apr.
 const today = new Date();
-const campaignStart = new Date(2026, 11, 27); // 27 Dec 2026
-const campaignEnd = new Date(2027, 1, 15, 23, 59, 59); // 15 Feb 2027
-if (today >= campaignStart && today <= campaignEnd) document.documentElement.classList.add("seasonal");
+const cnyStart = new Date(2026, 11, 27);
+const cnyEnd = new Date(2027, 1, 15, 23, 59, 59);
+const rayaStart = new Date(2027, 2, 16);
+const rayaEnd = new Date(2027, 3, 15, 23, 59, 59);
+if (today >= cnyStart && today <= cnyEnd) document.documentElement.classList.add("seasonal");
+else if (today >= rayaStart && today <= rayaEnd) document.documentElement.classList.add("raya");
+if (document.documentElement.classList.contains("raya")) {
+  document.querySelector(".season-label").textContent = "✦ HARI RAYA · FESTIVE EDITION ✦";
+  document.querySelector(".season-copy h2").textContent = "Celebrate a brighter season.";
+  document.querySelector(".season-copy p").textContent = "Bring your shop together for the festive season. Manage products, stock, orders and daily sales in one simple place.";
+  document.querySelector(".season-year").textContent = "SALAM";
+  document.querySelector(".season-greeting").textContent = "SELAMAT HARI RAYA";
+}
 render();
 </script></body></html>
