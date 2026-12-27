@@ -18,7 +18,36 @@ table{width:100%;border-collapse:separate;border-spacing:0}th,td{text-align:left
 .notice{background:#fff5e6;border:1px solid #f2dfbd;padding:13px 16px;border-radius:14px;color:#815c26;font-size:13px;margin:14px 0 20px}.secondary{background:#edf3ed;color:#31574b;box-shadow:none}.secondary:hover{box-shadow:0 5px 12px #244b3a12}.danger{background:#fff0f0;color:#b33;box-shadow:none}.empty{padding:30px;text-align:center;color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap}.total{font-weight:800}.mobile{display:none}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.side{width:205px}.main{padding:22px}}
 @media(max-width:600px){.shell{display:block}.side{width:auto;padding:13px;background:linear-gradient(100deg,#173c3a,#28675b)}.brand{padding:4px 8px 13px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:16px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:28px}.cards{gap:10px}.card{padding:15px}.metric{font-size:22px}table{min-width:620px}.tablewrap{overflow:auto}}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}.product-card{border:1px solid #e7ede5;border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #244b3a0a;transition:transform .2s}.product-card:hover{transform:translateY(-3px)}.product-photo{height:155px;background:linear-gradient(135deg,#e9f2df,#d9ece5);display:flex;align-items:center;justify-content:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.product-placeholder{font-size:48px;opacity:.7}.product-info{padding:14px}.product-name{font:800 16px 'Manrope',sans-serif;color:#24443d}.product-price{font:800 20px 'Manrope',sans-serif;color:#246b68;margin:5px 0}.product-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 12px}.photo-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.photo-tools button,.photo-tools label{font-size:12px;padding:8px 10px}.upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding:12px;background:#f7faf5;border:1px dashed #cbdcc9;border-radius:13px}#photoPreview{width:76px;height:76px;object-fit:cover;border-radius:12px;display:none;border:1px solid #dce8dc}@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:120px}.product-info{padding:11px}.product-name{font-size:14px}.product-price{font-size:17px}}</style>
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}.product-card{border:1px solid #e7ede5;border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #244b3a0a;transition:transform .2s}.product-card:hover{transform:translateY(-3px)}.product-photo{height:155px;background:linear-gradient(135deg,#e9f2df,#d9ece5);display:flex;align-items:center;justify-content:center;overflow:hidden}.product-photo img{width:100%;height:100%;object-fit:cover}.product-placeholder{font-size:48px;opacity:.7}.product-info{padding:14px}.product-name{font:800 16px 'Manrope',sans-serif;color:#24443d}.product-price{font:800 20px 'Manrope',sans-serif;color:#246b68;margin:5px 0}.product-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0 12px}.photo-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.photo-tools button,.photo-tools label{font-size:12px;padding:8px 10px}.upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;padding:12px;background:#f7faf5;border:1px dashed #cbdcc9;border-radius:13px}#photoPreview{width:76px;height:76px;object-fit:cover;border-radius:12px;display:none;border:1px solid #dce8dc}@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:120px}.product-info{padding:11px}.product-name{font-size:14px}.product-price{font-size:17px}}
+/* New Year + Chinese New Year seasonal edition */
+:root{--season-red:#9f2630;--season-gold:#d7a84b;--season-cream:#fff9ef}
+body{background:#fbf7f1}
+.side{background:linear-gradient(160deg,#651e28 0%,#8f2630 58%,#a94a36 100%)}
+.brand span{color:#f4d58a}
+.nav button.active,.nav button:hover{box-shadow:inset 3px 0 #f4d58a;background:#ffffff19}
+button{background:#a12e36;box-shadow:0 4px 12px #9f263020}
+button:hover{box-shadow:0 7px 18px #9f263030}
+.secondary{background:#fbf1e7;color:#7f3a32;border-color:#f0dfd0}
+.tag{background:#fff1d7;color:#895d1c;border-color:#f1dfbd}
+.card:after{background:#f5e3cf}
+.card:nth-child(2):after{background:#f5dfd9}
+.card:nth-child(3):after{background:#f8edcf}
+.card:nth-child(4):after{background:#e8edda}
+.metric,.panel h2{color:#5c3030}
+.product-price{color:#a12e36}
+#businessWelcome{background:linear-gradient(112deg,#76232c 0%,#a32f36 57%,#bd7440 100%);box-shadow:0 12px 28px #78252b20}
+#businessWelcome:before{content:'✦';position:absolute;right:35%;top:8px;color:#f7d994;font-size:32px;opacity:.55}
+#businessWelcome:after{border-color:#f7d99438;box-shadow:0 0 0 28px #f7d9940b,0 0 0 58px #f7d99408}
+#businessWelcome .welcome-kicker{color:#f6dca2}
+.welcome-points span{border-color:#f7d99455}
+.welcome-aside{background:#fffaf012;border-color:#f7d9944a}
+.notice{border-left-color:#c89a4a;background:#fffaf2}
+.product-photo{background:linear-gradient(135deg,#fbf0df,#f6e5df)}
+.pill{background:#eaf2e7;color:#477044}
+.low{background:#fff0d8;color:#a35a1d}
+@media(max-width:600px){.side{background:linear-gradient(100deg,#76232c,#a94a36)}}
+
+</style>
 </head>
 <body><div class="shell">
 <aside class="side"><div class="brand">iVisual<span>.</span> Business</div><div class="nav">
