@@ -62,6 +62,42 @@ button:hover{box-shadow:0 7px 18px #9f263030}
 .season-greeting{font-size:14px;font-weight:800;letter-spacing:2px;color:white;margin-top:2px}
 @media(max-width:650px){.season-hero{grid-template-columns:1fr;padding:23px 20px;gap:17px}.season-copy h2{font-size:25px}.season-art{min-height:120px;flex-direction:row;gap:13px}.lantern{font-size:42px}.season-year{margin:0}.season-greeting{margin:0}}
 
+
+/* Seasonal switch: the festive look is temporary; the original theme is preserved below. */
+html.seasonal body{background:radial-gradient(circle at 8% 8%,#f8e6cb 0,transparent 23%),radial-gradient(circle at 92% 18%,#f2d8c9 0,transparent 20%),#fff9ef}
+html.seasonal .main{background-image:radial-gradient(circle at 98% 5%,#d9a64b16 0 2px,transparent 3px),radial-gradient(circle at 3% 42%,#a52d3510 0 3px,transparent 4px);background-size:34px 34px,42px 42px}
+html.seasonal .season-hero{border:1px solid #e5bb6c;background:linear-gradient(110deg,#741c29 0%,#a92732 48%,#d28a3e 100%);min-height:255px}
+html.seasonal .season-art{background:linear-gradient(145deg,#fff5dc22,#fff0d011);border-color:#ffe1a477}
+html.seasonal .season-year{font-size:29px}
+html.seasonal .season-hero .season-copy h2{text-shadow:0 2px 12px #50151b44}
+html.seasonal .card,.seasonal .panel{border-color:#eedfc9;box-shadow:0 9px 28px #8e3b2710}
+html.seasonal .card:after{background:#f5dfc8}
+html.seasonal .card:nth-child(2):after{background:#f4d9d3}
+html.seasonal .card:nth-child(3):after{background:#f8e8bd}
+html.seasonal .card:nth-child(4):after{background:#e8edda}
+html.seasonal .product-card{border-color:#efdfca}
+html.seasonal .product-photo{background:linear-gradient(135deg,#fff0d9,#f4d9d2)}
+html:not(.seasonal) .season-hero{display:none}
+html:not(.seasonal) body{background:var(--bg)}
+html:not(.seasonal) .side{background:linear-gradient(165deg,#173c3a,#245d54 72%,#2d7465)}
+html:not(.seasonal) .brand span{color:#d5ef9c}
+html:not(.seasonal) .nav button.active,html:not(.seasonal) .nav button:hover{box-shadow:inset 3px 0 #d5ef9c;background:#ffffff1c}
+html:not(.seasonal) button{background:var(--blue);box-shadow:0 4px 10px #246b6824}
+html:not(.seasonal) button:hover{box-shadow:0 7px 16px #246b6830}
+html:not(.seasonal) .secondary{background:#edf3ed;color:#31574b}
+html:not(.seasonal) .tag{background:#e9f1d9;color:#58733a}
+html:not(.seasonal) .card:after{background:#dcefc7}
+html:not(.seasonal) .card:nth-child(2):after{background:#d9eeeb}
+html:not(.seasonal) .card:nth-child(3):after{background:#ffe3d7}
+html:not(.seasonal) .card:nth-child(4):after{background:#fcefc9}
+html:not(.seasonal) .metric,html:not(.seasonal) .panel h2{color:#203d37}
+html:not(.seasonal) .product-price{color:#246b68}
+html:not(.seasonal) .notice{border-left-color:transparent;background:#fff5e6}
+html:not(.seasonal) .product-photo{background:linear-gradient(135deg,#e9f2df,#d9ece5)}
+html:not(.seasonal) .pill{background:#e5f4e9;color:#23724f}
+html:not(.seasonal) .low{background:#fff0df;color:#a75d18}
+html:not(.seasonal) .season-hero{box-shadow:none}
+
 </style>
 </head>
 <body><div class="shell">
@@ -107,5 +143,11 @@ function removeProductPhoto(id){const p=products.find(x=>x.id===id);if(p){delete
 function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),stock=Number(document.getElementById("pstock").value);if(!name||price<0||!Number.isFinite(price)||stock<0||!Number.isInteger(stock)){alert("Enter a product name, valid price and whole-number stock.");return}const item={id:Date.now(),name,price,stock,...(pendingPhoto?{photo:pendingPhoto}:{})};products.push(item);try{save()}catch(e){products.pop();alert("Browser storage is full. Try a smaller photo.");return}render();["pname","pprice","pstock"].forEach(id=>document.getElementById(id).value="");document.getElementById("pPhoto").value="";pendingPhoto="";document.getElementById("photoPreview").style.display="none";hideProductForm()}
 function adjust(id){let p=products.find(x=>x.id===id),n=prompt("Enter new stock quantity for "+p.name,p.stock);if(n===null)return;if(!/^\d+$/.test(n)){alert("Please enter a whole number.");return}p.stock=Number(n);save();render()}
 function recordSale(){let p=products.find(x=>x.id===Number(document.getElementById("saleProduct").value)),q=Number(document.getElementById("saleQty").value),msg=document.getElementById("saleMessage");if(!p||!Number.isInteger(q)||q<1){msg.textContent="Enter a valid quantity.";return}if(q>p.stock){msg.textContent="Not enough stock available.";return}p.stock-=q;orders.push({id:Date.now(),item:p.name,qty:q,total:p.price*q,status:"Completed",date:new Date().toISOString().slice(0,10)});save();render();msg.textContent="Sale recorded: "+q+" × "+p.name+" — "+money(p.price*q);document.getElementById("saleQty").value=1}
+// Automatically show the festive edition only during the New Year / CNY campaign.
+// Original design returns automatically from 16 February 2027.
+const today = new Date();
+const campaignStart = new Date(2026, 11, 27); // 27 Dec 2026
+const campaignEnd = new Date(2027, 1, 15, 23, 59, 59); // 15 Feb 2027
+if (today >= campaignStart && today <= campaignEnd) document.documentElement.classList.add("seasonal");
 render();
 </script></body></html>
