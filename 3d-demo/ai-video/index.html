@@ -8,6 +8,27 @@ main{max-width:1600px;width:92%;margin:auto;padding:3vh 0 100px}.eyebrow{text-tr
 
 .hero{isolation:isolate}.scene{position:absolute;z-index:0;right:3%;top:50%;width:min(48%,650px);height:470px;transform:translateY(-45%);perspective:1100px}.clapper{position:absolute;z-index:2;left:26%;top:20%;width:49%;height:54%;transform:rotateY(-17deg) rotateX(6deg);transform-style:preserve-3d;animation:floatClapper 5s ease-in-out infinite}.clap-top{height:22%;border-radius:12px 12px 3px 3px;background:repeating-linear-gradient(135deg,#fff 0 18px,#8faee0 18px 36px);border:5px solid #667da8;transform:rotate(-5deg);transform-origin:left bottom;box-shadow:0 9px 15px #506a9635}.clap-body{height:78%;margin-top:2px;border:7px solid #657da8;border-radius:4px 4px 15px 15px;background:linear-gradient(145deg,#f8fbff,#c6d9f3);box-shadow:0 22px 35px #536d9638;display:flex;align-items:center;justify-content:space-around;padding:10px}.play-large{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;padding-left:5px;color:#fff;background:linear-gradient(145deg,#ed9fc7,#a28dd6);box-shadow:0 8px 18px #927ebd55}.clap-lines{width:38%;display:grid;gap:9px}.clap-lines i{height:7px;border-radius:8px;background:#9eb5dc}.clap-lines i:nth-child(2){width:75%;background:#e7a9ca}.clap-lines i:nth-child(3){width:55%}.camera{position:absolute;z-index:3;right:5%;bottom:24%;width:31%;height:25%;transform:rotateY(-15deg);animation:floatCamera 4.5s ease-in-out infinite}.camera-body{position:absolute;inset:15% 0 0 12%;border-radius:17px;background:linear-gradient(145deg,#a6c5e9,#6e83b1);box-shadow:0 15px 25px #506a9638}.lens{position:absolute;width:48%;aspect-ratio:1;left:-18%;top:14%;border:9px solid #66769e;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7f6ff,#8099c5 48%,#394d78 72%);box-shadow:inset 0 0 0 5px #c2d9f2}.camera-dot{position:absolute;right:14%;top:18%;width:9px;height:9px;border-radius:50%;background:#f5bfd8}.camera-handle{position:absolute;right:13%;top:-10%;width:24%;height:25%;border:7px solid #778cb5;border-bottom:0;border-radius:12px 12px 0 0}.video-platform{position:absolute;left:5%;bottom:8%;width:90%;height:16%;border-radius:50%;background:linear-gradient(180deg,#fff,#a9c5e9);box-shadow:0 22px 35px #506a9625;transform:rotateX(58deg)}.media-tile{position:absolute;z-index:3;border:1px solid #fff;border-radius:15px;background:linear-gradient(145deg,#fff,#e0ebfa);box-shadow:0 14px 28px #536d9630;animation:floatTile 4s ease-in-out infinite}.tile-one{width:95px;height:88px;left:1%;top:17%;padding:10px}.tile-image{height:48px;border-radius:8px;background:linear-gradient(135deg,#efb7d2,#9ebbe7)}.media-tile span{display:inline-block;width:48%;height:5px;margin-top:7px;border-radius:5px;background:#a8bce0}.media-tile span:last-child{width:30%;background:#e9a9c9}.tile-two{width:83px;height:68px;right:0;top:12%;display:flex;align-items:center;justify-content:center;gap:8px}.play-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding-left:3px;color:#fff;background:#8ca9d5;font-size:12px}.tile-two i{width:25px;height:5px;border-radius:5px;background:#d9a8cb}.video-spark{position:absolute;color:#fff;font-size:30px;text-shadow:0 3px 12px #7693c0}.spark-a{left:18%;bottom:17%}.spark-b{right:17%;top:28%;font-size:23px}@keyframes floatClapper{0%,100%{transform:rotateY(-17deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-17deg) rotateX(6deg) translateY(-12px)}}@keyframes floatCamera{0%,100%{translate:0 0}50%{translate:0 -10px}}@keyframes floatTile{0%,100%{translate:0 0}50%{translate:0 -11px}}
 @media(max-width:720px){.scene{width:100%;height:290px;right:0;top:auto;bottom:0;transform:none;opacity:.96}.hero{padding-bottom:300px}.clapper{width:48%;height:55%;left:24%;top:17%}.camera{right:5%;bottom:22%;transform:scale(.8)}.tile-one{left:0;top:8%;transform:scale(.8)}.tile-two{right:0;top:8%;transform:scale(.8)}}
+
+/* Larger, fuller desktop hero composition */
+@media(min-width:721px){
+.scene{width:min(61%,820px);height:620px;right:0;top:51%}
+.clapper{width:61%;height:66%;left:18%;top:13%}
+.clap-body{border-width:10px;padding:17px}
+.play-large{width:82px;height:82px;font-size:20px}
+.clap-lines{gap:13px}.clap-lines i{height:10px}
+.camera{width:36%;height:29%;right:1%;bottom:18%}
+.camera-body{border-radius:22px}.lens{border-width:12px}
+.camera-handle{border-width:9px}
+.tile-one{width:125px;height:116px;left:0;top:12%;padding:14px;border-radius:19px}
+.tile-image{height:65px;border-radius:11px}
+.media-tile span{height:7px;margin-top:9px}
+.tile-two{width:110px;height:90px;right:0;top:9%;border-radius:19px}
+.play-icon{width:40px;height:40px;font-size:15px}
+.tile-two i{width:34px;height:7px}
+.video-platform{bottom:3%;height:19%}
+.video-spark{font-size:42px}.spark-a{left:14%;bottom:14%}.spark-b{right:15%;top:24%;font-size:32px}
+}
+
 </style></head><body><nav><a class="logo" href="../index.html">i<span>Visual</span>.cc</a><a class="back" href="../index.html">← Back to main page</a></nav>
 <main><div class="eyebrow">iVisual.cc · What I create</div><section class="hero"><div class="eyebrow">03 / Service</div><h1>AI & Video Creative</h1><p class="lead">Fresh visual content that helps your brand get noticed.</p>
 <div class="scene video-scene" aria-hidden="true">
